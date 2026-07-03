@@ -1,0 +1,89 @@
+/* ---------- 全体 ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family:
+        "Hiragino Sans",
+        "Yu Gothic",
+        sans-serif;
+    background: #111827;
+}
+body {
+    padding:
+        max(16px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(16px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+}
+/* ---------- レイアウト ---------- */
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+}
+/* ---------- ボタン ---------- */
+.switch {
+    flex: 1;
+    border: none;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition:
+        background-color .2s ease,
+        transform .08s ease;
+}
+/* 押した瞬間 */
+.switch:active {
+    transform: scale(0.98);
+}
+/* ---------- 状態 ---------- */
+.off {
+    background: #BFEFFF; /* 薄い水色 */
+}
+.on {
+    background: #FFC98A; /* 薄いオレンジ */
+}
+/* ---------- タイトル ---------- */
+.title {
+    font-size: clamp(44px, 7vw, 72px);
+    font-weight: bold;
+    color: white;
+    margin-bottom: 24px;
+    text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000;
+}
+/* ---------- 状態文字 ---------- */
+.status {
+    font-size: clamp(60px, 10vw, 96px);
+    font-weight: bold;
+    color: white;
+        text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000;
+}
+/* ---------- 横画面 ---------- */
+@media (orientation: landscape) {
+    .title {
+        font-size: 30px;
+    }
+    .status {
+        font-size: 48px;
+    }
+}
